@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>EduTrack — AI System Insights</title>
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+<div class="app" id="app"></div>
+<script src="nav.js"></script>
+<script>
+document.getElementById('app').innerHTML = adminSidebar('insights') + `
+<div class="main">
+  <div class="topbar">
+    <div class="topbar-title">🤖 AI System Insights</div>
+    <div class="topbar-right">
+      <div style="font-size:0.72rem;color:var(--success);font-weight:600;display:flex;align-items:center;gap:5px"><span style="width:8px;height:8px;border-radius:50%;background:var(--success);display:inline-block"></span>AI Engine Active</div>
+    </div>
+  </div>
+
+  <div class="card" style="background:linear-gradient(135deg,#1a3c5e,#0f2540);color:#fff;border:none">
+    <div style="font-family:'Sora',sans-serif;font-size:0.72rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:1px;margin-bottom:8px">AI Analysis Summary — April 5, 2025</div>
+    <div style="font-family:'Sora',sans-serif;font-size:1rem;font-weight:800;margin-bottom:6px">EduTrack AI has analyzed 1,248 student records and generated the following insights.</div>
+    <div style="font-size:0.78rem;color:rgba(255,255,255,0.55);line-height:1.6">Analysis based on grade trends, attendance patterns, assignment completion rates, and historical performance data. Updated in real-time as teachers submit grades and attendance.</div>
+  </div>
+
+  <div class="two-col">
+    <div class="insight-grid">
+      <div class="insight-card">
+        <div class="insight-icon ii-teal">🎯</div>
+        <div>
+          <div class="insight-title">School Performance Improving</div>
+          <div class="insight-desc">Overall GPA rose from 79.4% (Q1) to 82.6% (Q3). Projected to reach 85% by end of year if current trend continues.</div>
+        </div>
+      </div>
+      <div class="insight-card">
+        <div class="insight-icon ii-red">🚨</div>
+        <div>
+          <div class="insight-title">43 Students Flagged At-Risk</div>
+          <div class="insight-desc">AI detected 43 students with declining grades for 3+ consecutive weeks. Immediate teacher and parent intervention is recommended.</div>
+        </div>
+      </div>
+      <div class="insight-card">
+        <div class="insight-icon ii-yellow">📌</div>
+        <div>
+          <div class="insight-title">Filipino: School-wide Weakness</div>
+          <div class="insight-desc">School-wide Filipino average is 71.3% — the lowest of all subjects. Curriculum review and additional teacher support are strongly recommended.</div>
+        </div>
+      </div>
+      <div class="insight-card">
+        <div class="insight-icon ii-teal">📅</div>
+        <div>
+          <div class="insight-title">Attendance Rate Recovered</div>
+          <div class="insight-desc">Attendance improved from 91% to 94% after implementing the automated parent notification system. Recommend keeping this system active.</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <div class="card">
+        <div class="card-header"><div class="card-title">AI Intervention Priorities</div></div>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:10px;background:#fdeaea;border-radius:10px">
+            <div style="font-size:0.8rem;font-weight:700;color:var(--danger)">🚨 Urgent — 11-TVL Section</div>
+            <span class="pill pill-red">4 students</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:10px;background:#fef9e6;border-radius:10px">
+            <div style="font-size:0.8rem;font-weight:700;color:#c8870a">⚠️ High — Filipino Subject</div>
+            <span class="pill pill-yellow">School-wide</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:10px;background:#e6f4fb;border-radius:10px">
+            <div style="font-size:0.8rem;font-weight:700;color:#1a7fc1">📊 Medium — 11-GAS Attendance</div>
+            <span class="pill pill-blue">89% rate</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:10px;background:#e6f9f0;border-radius:10px">
+            <div style="font-size:0.8rem;font-weight:700;color:var(--success)">✅ Good — 12-STEM Progress</div>
+            <span class="pill pill-green">On track</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header"><div class="card-title">AI Predictions (End of Q4)</div></div>
+        <div class="prog-row">
+          <div class="prog-item"><div class="prog-meta"><span class="prog-name">Projected School Average</span><span class="prog-val" style="color:var(--success)">~85%</span></div><div class="prog-bg"><div class="prog-fill" style="width:85%;background:var(--success)"></div></div></div>
+          <div class="prog-item"><div class="prog-meta"><span class="prog-name">Projected Attendance</span><span class="prog-val" style="color:var(--accent)">~96%</span></div><div class="prog-bg"><div class="prog-fill" style="width:96%;background:var(--accent)"></div></div></div>
+          <div class="prog-item"><div class="prog-meta"><span class="prog-name">Projected Passing Rate</span><span class="prog-val" style="color:var(--accent)">~93%</span></div><div class="prog-bg"><div class="prog-fill" style="width:93%;background:var(--accent)"></div></div></div>
+          <div class="prog-item"><div class="prog-meta"><span class="prog-name">Filipino Recovery (if intervened)</span><span class="prog-val" style="color:var(--accent2)">~76%</span></div><div class="prog-bg"><div class="prog-fill" style="width:76%;background:var(--accent2)"></div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="table-wrap">
+    <div class="table-head"><div class="table-title">Top At-Risk Students — Requires Immediate Action</div></div>
+    <table>
+      <thead><tr><th>Student</th><th>Section</th><th>Current Grade</th><th>Weeks Declining</th><th>Attendance</th><th>Risk Level</th><th>Action</th></tr></thead>
+      <tbody>
+        <tr><td>Rico Salazar</td><td>11-TVL</td><td>61%</td><td>4 weeks</td><td>82%</td><td><span class="pill pill-red">Critical</span></td><td><a href="frame9b-teacher-feedback.html" style="color:var(--accent);font-size:0.78rem;font-weight:600">Intervene →</a></td></tr>
+        <tr><td>Maria Lopez</td><td>11-GAS</td><td>68%</td><td>3 weeks</td><td>88%</td><td><span class="pill pill-red">High</span></td><td><a href="frame9b-teacher-feedback.html" style="color:var(--accent);font-size:0.78rem;font-weight:600">Intervene →</a></td></tr>
+        <tr><td>Pedro Cruz</td><td>11-STEM</td><td>72%</td><td>3 weeks</td><td>75%</td><td><span class="pill pill-yellow">Medium</span></td><td><a href="frame9b-teacher-feedback.html" style="color:var(--accent);font-size:0.78rem;font-weight:600">Intervene →</a></td></tr>
+        <tr><td>Liza Tan</td><td>11-ABM</td><td>74%</td><td>2 weeks</td><td>91%</td><td><span class="pill pill-yellow">Medium</span></td><td><a href="frame9b-teacher-feedback.html" style="color:var(--accent);font-size:0.78rem;font-weight:600">Intervene →</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>`;
+</script>
+</body>
+</html>

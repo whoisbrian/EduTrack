@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>EduTrack — Reports</title>
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+<div class="app" id="app"></div>
+<script src="nav.js"></script>
+<script>
+document.getElementById('app').innerHTML = adminSidebar('reports') + `
+<div class="main">
+  <div class="topbar">
+    <div class="topbar-title">Generate Reports</div>
+  </div>
+
+  <div class="two-col">
+    <div class="card">
+      <div class="card-header"><div class="card-title">Report Settings</div></div>
+      <div class="form-grid">
+        <div class="form-field">
+          <label class="form-label">Report Type</label>
+          <select class="form-select">
+            <option>Quarterly Performance Report</option>
+            <option>Attendance Summary</option>
+            <option>At-Risk Students Report</option>
+            <option>Subject Analysis</option>
+            <option>Individual Student Report</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label class="form-label">Grade Level</label>
+          <select class="form-select">
+            <option>All Grade Levels</option>
+            <option>Grade 11 — All Sections</option>
+            <option>Grade 12 — All Sections</option>
+            <option>Grade 11 — STEM</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label class="form-label">Quarter / Period</label>
+          <select class="form-select">
+            <option>3rd Quarter — 2024-2025</option>
+            <option>2nd Quarter — 2024-2025</option>
+            <option>1st Quarter — 2024-2025</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label class="form-label">Format</label>
+          <select class="form-select">
+            <option>PDF Report</option>
+            <option>Excel Spreadsheet</option>
+            <option>CSV Export</option>
+          </select>
+        </div>
+        <button class="btn-accent" onclick="generateReport()">Generate Report</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header"><div class="card-title">Quick Stats</div></div>
+      <div class="stat-row" style="flex-direction:column;gap:10px">
+        <div class="stat-card"><div class="stat-label">Reports Generated This Month</div><div class="stat-value">12</div><div class="stat-sub sub-muted">4 auto-generated</div></div>
+        <div class="stat-card"><div class="stat-label">Last Report</div><div class="stat-value">Apr 5</div><div class="stat-sub sub-muted">Q3 Attendance Summary</div></div>
+        <div class="stat-card"><div class="stat-label">Pending Reports</div><div class="stat-value">2</div><div class="stat-sub sub-warn">Processing</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="table-wrap">
+    <div class="table-head">
+      <div class="table-title">All Reports — 2024-2025</div>
+      <span style="font-size:0.72rem;color:var(--muted)">12 reports total</span>
+    </div>
+    <table>
+      <thead><tr><th>Report Name</th><th>Type</th><th>Period</th><th>Generated</th><th>Size</th><th>Status</th><th>Action</th></tr></thead>
+      <tbody>
+        <tr><td>Q3 Performance Report</td><td>Performance</td><td>Q3 2025</td><td>Apr 5, 2025</td><td>2.4 MB</td><td><span class="pill pill-yellow">Processing</span></td><td><span style="color:var(--muted);font-size:0.78rem">Pending...</span></td></tr>
+        <tr><td>Q3 Attendance Summary</td><td>Attendance</td><td>Q3 2025</td><td>Apr 3, 2025</td><td>1.1 MB</td><td><span class="pill pill-green">Ready</span></td><td><a style="color:var(--accent);font-size:0.78rem;font-weight:600;cursor:pointer" onclick="alert('Downloading report...')">⬇ Download</a></td></tr>
+        <tr><td>At-Risk Students Report</td><td>Intervention</td><td>Q3 2025</td><td>Mar 28, 2025</td><td>0.8 MB</td><td><span class="pill pill-green">Ready</span></td><td><a style="color:var(--accent);font-size:0.78rem;font-weight:600;cursor:pointer" onclick="alert('Downloading report...')">⬇ Download</a></td></tr>
+        <tr><td>Q2 Performance Report</td><td>Performance</td><td>Q2 2025</td><td>Jan 15, 2025</td><td>2.2 MB</td><td><span class="pill pill-green">Ready</span></td><td><a style="color:var(--accent);font-size:0.78rem;font-weight:600;cursor:pointer" onclick="alert('Downloading report...')">⬇ Download</a></td></tr>
+        <tr><td>Q2 Attendance Summary</td><td>Attendance</td><td>Q2 2025</td><td>Feb 1, 2025</td><td>0.9 MB</td><td><span class="pill pill-green">Ready</span></td><td><a style="color:var(--accent);font-size:0.78rem;font-weight:600;cursor:pointer" onclick="alert('Downloading report...')">⬇ Download</a></td></tr>
+        <tr><td>Filipino Subject Analysis</td><td>Subject</td><td>Q2 2025</td><td>Mar 10, 2025</td><td>1.5 MB</td><td><span class="pill pill-green">Ready</span></td><td><a style="color:var(--accent);font-size:0.78rem;font-weight:600;cursor:pointer" onclick="alert('Downloading report...')">⬇ Download</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>`;
+function generateReport(){ alert('Report generation started! You will be notified once it is ready. Usually takes 1-2 minutes.'); }
+</script>
+</body>
+</html>

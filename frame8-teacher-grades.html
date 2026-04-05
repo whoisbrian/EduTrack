@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>EduTrack — Upload Grades</title>
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+<div class="app" id="app"></div>
+<script src="nav.js"></script>
+<script>
+document.getElementById('app').innerHTML = teacherSidebar('grades') + `
+<div class="main">
+  <div class="topbar">
+    <div class="topbar-title">Upload Grades</div>
+    <div class="topbar-right">
+      <button class="btn-accent" style="padding:8px 16px;font-size:0.78rem" onclick="submitGrades()">Submit All Grades</button>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="card">
+      <div class="card-header"><div class="card-title">Grade Entry Settings</div></div>
+      <div class="form-grid">
+        <div class="form-field">
+          <label class="form-label">Subject</label>
+          <select class="form-select"><option>Science</option></select>
+        </div>
+        <div class="form-field">
+          <label class="form-label">Section</label>
+          <select class="form-select"><option>Grade 11 — STEM</option><option>Grade 11 — ABM</option><option>Grade 11 — GAS</option><option>Grade 11 — TVL</option></select>
+        </div>
+        <div class="form-field">
+          <label class="form-label">Quarter</label>
+          <select class="form-select"><option>3rd Quarter</option><option>2nd Quarter</option><option>1st Quarter</option></select>
+        </div>
+        <div class="form-field">
+          <label class="form-label">Assessment Type</label>
+          <select class="form-select"><option>Quarterly Exam</option><option>Long Test</option><option>Quiz</option><option>Performance Task</option><option>Project</option></select>
+        </div>
+        <div class="form-field">
+          <label class="form-label">Maximum Score</label>
+          <input class="form-input" type="number" value="50"/>
+        </div>
+        <div class="form-field">
+          <label class="form-label">Date of Assessment</label>
+          <input class="form-input" type="date" value="2025-04-05"/>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header"><div class="card-title">Automated Analytics</div></div>
+      <div class="stat-row" style="flex-direction:column;gap:10px">
+        <div class="stat-card"><div class="stat-label">Class Average</div><div class="stat-value">83.6%</div><div class="stat-sub sub-green">↑ vs last assessment</div></div>
+        <div class="stat-card"><div class="stat-label">Passing Rate</div><div class="stat-value">87%</div><div class="stat-sub sub-muted">37 of 42 students</div></div>
+        <div class="stat-card"><div class="stat-label">Lowest Score</div><div class="stat-value">28/50</div><div class="stat-sub sub-bad">Rico Salazar — needs help</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="table-wrap">
+    <div class="table-head"><div class="table-title">Grade Entry — Grade 11 STEM | Science | Q3 Quarterly Exam</div></div>
+    <table>
+      <thead><tr><th>#</th><th>Student Name</th><th>Written Works (20%)</th><th>Performance Task (60%)</th><th>Quarterly Exam (20%)</th><th>Final Grade</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Ana Reyes</td><td><input type="number" style="width:60px;padding:4px;border:1px solid var(--border);border-radius:6px;font-size:0.78rem" value="48"/></td><td><input type="number" style="width:60px;padding:4px;border:1px solid var(--border);border-radius:6px;font-size:0.78rem" value="49"/></td><td><input type="number" style="width:60px;padding:4px;border:1px solid var(--border);border-radius:6px;font-size:0.78rem" value="47"/></td><td><strong>97%</strong></td><td><span class="pill pill-green">Excellent</span></td></tr>
+        <tr><td>2</td><td>Juan Dela Cruz</td><td><input type="number" style="width:60px;padding:4px;border:1px solid var(--border);border-radius:6px;font-size:0.78rem" value="42"/></td><td><input type="number" style="width:60px;padding:4px;border:1px solid var(--border);border-radius:6px;font-size:0.78rem" value="46"/></td><td><input type="number" style="width:60px;padding:4px;border:1px solid var(--border);border-radius:6px;font-size:0.78rem" value="44"/></td><td><strong>88%</strong></td><td><span class="pill pill-blue">Good</span></td></tr>
+        <tr><td>3</td><td>Carlo Bautista</td><td><input type="number" style="width:60px;padding:4px;border:1px solid var(--border);border-radius:6px;font-size:0.78rem" value="45"/></td><td><input type="number" style="width:60px;padding:4px;border:1px solid var(--border);border-radius:6px;font-size:0.78rem" value="47"/></td><td><input type="number" style="width:60px;padding:4px;border:1px solid var(--border);border-radius:6px;font-size:0.78rem" value="46"/></td><td><strong>94%</strong></td><td><span class="pill pill-green">Excellent</span></td></tr>
+        <tr><td>4</td><td>Maria Lopez</td><td><input type="number" style="width:60px;padding:4px;border:1px solid var(--border);border-radius:6px;font-size:0.78rem" value="35"/></td><td><input type="number" style="width:60px;padding:4px;border:1px solid var(--border);border-radius:6px;font-size:0.78rem" value="37"/></td><td><input type="number" style="width:60px;padding:4px;border:1px solid var(--border);border-radius:6px;font-size:0.78rem" value="36"/></td><td><strong>72%</strong></td><td><span class="pill pill-yellow">At Risk</span></td></tr>
+        <tr><td>5</td><td>Rico Salazar</td><td><input type="number" style="width:60px;padding:4px;border:1px solid var(--border);border-radius:6px;font-size:0.78rem" value="28"/></td><td><input type="number" style="width:60px;padding:4px;border:1px solid var(--border);border-radius:6px;font-size:0.78rem" value="33"/></td><td><input type="number" style="width:60px;padding:4px;border:1px solid var(--border);border-radius:6px;font-size:0.78rem" value="30"/></td><td><strong>61%</strong></td><td><span class="pill pill-red">Failing</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div style="display:flex;gap:10px">
+    <button class="btn-primary" onclick="submitGrades()">Submit Grades</button>
+    <button style="padding:11px 24px;border-radius:10px;border:1.5px solid var(--border);background:#fff;font-size:0.88rem;font-weight:600;cursor:pointer;color:var(--muted)">Save Draft</button>
+  </div>
+</div>`;
+function submitGrades(){ alert('Grades submitted successfully! Students and parents have been notified.'); }
+</script>
+</body>
+</html>

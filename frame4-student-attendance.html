@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>EduTrack — Attendance</title>
+<link rel="stylesheet" href="style.css"/>
+<style>
+.calendar { display: grid; grid-template-columns: repeat(7,1fr); gap: 6px; }
+.cal-day-name { text-align:center; font-size:0.65rem; font-weight:700; color:var(--muted); padding:4px 0; text-transform:uppercase; }
+.cal-day { aspect-ratio:1; display:flex; align-items:center; justify-content:center; border-radius:8px; font-size:0.75rem; font-weight:600; cursor:default; }
+.cal-present { background:#e6f9f0; color:var(--success); }
+.cal-absent { background:#fdeaea; color:var(--danger); }
+.cal-late { background:#fef9e6; color:#c8870a; }
+.cal-empty { background:transparent; }
+.cal-today { border:2px solid var(--accent); }
+</style>
+</head>
+<body>
+<div class="app" id="app"></div>
+<script src="nav.js"></script>
+<script>
+document.getElementById('app').innerHTML = studentSidebar('attendance') + `
+<div class="main">
+  <div class="topbar">
+    <div class="topbar-title">Attendance Record</div>
+    <div class="topbar-right">
+      <select class="form-select" style="width:auto;padding:6px 14px;font-size:0.8rem">
+        <option>April 2025</option>
+        <option>March 2025</option>
+        <option>February 2025</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="stat-row">
+    <div class="stat-card">
+      <div class="stat-label">Present Days</div>
+      <div class="stat-value">47</div>
+      <div class="stat-sub sub-green">This term</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Absent Days</div>
+      <div class="stat-value">2</div>
+      <div class="stat-sub sub-bad">Unexcused: 1</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Late Arrivals</div>
+      <div class="stat-value">3</div>
+      <div class="stat-sub sub-warn">This term</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Attendance Rate</div>
+      <div class="stat-value">94%</div>
+      <div class="stat-sub sub-green">Above required</div>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="card">
+      <div class="card-header"><div class="card-title">April 2025</div></div>
+      <div class="calendar">
+        <div class="cal-day-name">Sun</div><div class="cal-day-name">Mon</div><div class="cal-day-name">Tue</div>
+        <div class="cal-day-name">Wed</div><div class="cal-day-name">Thu</div><div class="cal-day-name">Fri</div><div class="cal-day-name">Sat</div>
+        <div class="cal-day cal-empty"></div>
+        <div class="cal-day cal-present">1</div>
+        <div class="cal-day cal-present">2</div>
+        <div class="cal-day cal-late">3</div>
+        <div class="cal-day cal-present">4</div>
+        <div class="cal-day cal-absent">5</div>
+        <div class="cal-day cal-empty"></div>
+        <div class="cal-day cal-empty"></div>
+        <div class="cal-day cal-present cal-today">7</div>
+        <div class="cal-day cal-present">8</div>
+        <div class="cal-day cal-present">9</div>
+        <div class="cal-day cal-present">10</div>
+        <div class="cal-day cal-present">11</div>
+        <div class="cal-day cal-empty"></div>
+      </div>
+      <div style="display:flex;gap:12px;margin-top:14px;flex-wrap:wrap">
+        <div style="display:flex;align-items:center;gap:6px;font-size:0.7rem;color:var(--muted)"><div style="width:12px;height:12px;border-radius:4px;background:#e6f9f0"></div>Present</div>
+        <div style="display:flex;align-items:center;gap:6px;font-size:0.7rem;color:var(--muted)"><div style="width:12px;height:12px;border-radius:4px;background:#fdeaea"></div>Absent</div>
+        <div style="display:flex;align-items:center;gap:6px;font-size:0.7rem;color:var(--muted)"><div style="width:12px;height:12px;border-radius:4px;background:#fef9e6"></div>Late</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header"><div class="card-title">Attendance by Subject</div></div>
+      <div class="prog-row">
+        <div class="prog-item">
+          <div class="prog-meta"><span class="prog-name">Mathematics</span><span class="prog-val" style="color:var(--success)">100%</span></div>
+          <div class="prog-bg"><div class="prog-fill" style="width:100%;background:var(--success)"></div></div>
+        </div>
+        <div class="prog-item">
+          <div class="prog-meta"><span class="prog-name">Science</span><span class="prog-val" style="color:var(--accent)">96%</span></div>
+          <div class="prog-bg"><div class="prog-fill" style="width:96%;background:var(--accent)"></div></div>
+        </div>
+        <div class="prog-item">
+          <div class="prog-meta"><span class="prog-name">English</span><span class="prog-val" style="color:var(--accent)">94%</span></div>
+          <div class="prog-bg"><div class="prog-fill" style="width:94%;background:var(--accent)"></div></div>
+        </div>
+        <div class="prog-item">
+          <div class="prog-meta"><span class="prog-name">Filipino</span><span class="prog-val" style="color:var(--accent2)">88%</span></div>
+          <div class="prog-bg"><div class="prog-fill" style="width:88%;background:var(--accent2)"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="table-wrap">
+    <div class="table-head"><div class="table-title">Attendance Log — April 2025</div></div>
+    <table>
+      <thead><tr><th>Date</th><th>Day</th><th>Time In</th><th>Status</th><th>Remarks</th></tr></thead>
+      <tbody>
+        <tr><td>Apr 1</td><td>Monday</td><td>7:45 AM</td><td><span class="pill pill-green">Present</span></td><td>—</td></tr>
+        <tr><td>Apr 2</td><td>Tuesday</td><td>7:50 AM</td><td><span class="pill pill-green">Present</span></td><td>—</td></tr>
+        <tr><td>Apr 3</td><td>Wednesday</td><td>8:10 AM</td><td><span class="pill pill-yellow">Late</span></td><td>7 minutes late</td></tr>
+        <tr><td>Apr 4</td><td>Thursday</td><td>7:48 AM</td><td><span class="pill pill-green">Present</span></td><td>—</td></tr>
+        <tr><td>Apr 5</td><td>Friday</td><td>—</td><td><span class="pill pill-red">Absent</span></td><td>Sick — w/ excuse letter</td></tr>
+        <tr><td>Apr 7</td><td>Monday</td><td>7:52 AM</td><td><span class="pill pill-green">Present</span></td><td>—</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>`;
+</script>
+</body>
+</html>

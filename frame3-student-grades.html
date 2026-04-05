@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>EduTrack — My Grades</title>
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+<div class="app" id="app"></div>
+<script src="nav.js"></script>
+<script>
+document.getElementById('app').innerHTML = studentSidebar('grades') + `
+<div class="main">
+  <div class="topbar">
+    <div class="topbar-title">My Grades</div>
+    <div class="topbar-right">
+      <div class="icon-btn">🔔<span class="badge">3</span></div>
+    </div>
+  </div>
+
+  <div class="stat-row">
+    <div class="stat-card">
+      <div class="stat-label">Overall GPA</div>
+      <div class="stat-value">3.72</div>
+      <div class="stat-sub sub-green">↑ Improving</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Highest Subject</div>
+      <div class="stat-value">Science</div>
+      <div class="stat-sub sub-green">92% Average</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Needs Attention</div>
+      <div class="stat-value">Filipino</div>
+      <div class="stat-sub sub-bad">68% — Below 75</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-title">Quarter 3 — Grade Summary</div>
+      <select class="form-select" style="width:auto;padding:6px 12px;font-size:0.78rem">
+        <option>3rd Quarter</option>
+        <option>2nd Quarter</option>
+        <option>1st Quarter</option>
+      </select>
+    </div>
+    <div class="prog-row">
+      <div class="prog-item">
+        <div class="prog-meta"><span class="prog-name">Mathematics</span><span class="prog-val" style="color:var(--accent)">88% — <span class="pill pill-blue">Good</span></span></div>
+        <div class="prog-bg"><div class="prog-fill" style="width:88%;background:var(--accent)"></div></div>
+      </div>
+      <div class="prog-item">
+        <div class="prog-meta"><span class="prog-name">Science</span><span class="prog-val" style="color:var(--success)">92% — <span class="pill pill-green">Excellent</span></span></div>
+        <div class="prog-bg"><div class="prog-fill" style="width:92%;background:var(--success)"></div></div>
+      </div>
+      <div class="prog-item">
+        <div class="prog-meta"><span class="prog-name">English</span><span class="prog-val" style="color:var(--accent2)">75% — <span class="pill pill-yellow">Passing</span></span></div>
+        <div class="prog-bg"><div class="prog-fill" style="width:75%;background:var(--accent2)"></div></div>
+      </div>
+      <div class="prog-item">
+        <div class="prog-meta"><span class="prog-name">Filipino</span><span class="prog-val" style="color:var(--danger)">68% — <span class="pill pill-red">At Risk</span></span></div>
+        <div class="prog-bg"><div class="prog-fill" style="width:68%;background:var(--danger)"></div></div>
+      </div>
+      <div class="prog-item">
+        <div class="prog-meta"><span class="prog-name">Social Studies</span><span class="prog-val" style="color:var(--accent)">81% — <span class="pill pill-blue">Good</span></span></div>
+        <div class="prog-bg"><div class="prog-fill" style="width:81%;background:var(--accent)"></div></div>
+      </div>
+      <div class="prog-item">
+        <div class="prog-meta"><span class="prog-name">P.E.</span><span class="prog-val" style="color:var(--success)">95% — <span class="pill pill-green">Excellent</span></span></div>
+        <div class="prog-bg"><div class="prog-fill" style="width:95%;background:var(--success)"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="table-wrap">
+    <div class="table-head"><div class="table-title">Grade Breakdown — Mathematics</div></div>
+    <table>
+      <thead><tr><th>Assessment</th><th>Written Works</th><th>Performance Task</th><th>Quarterly</th><th>Final Grade</th></tr></thead>
+      <tbody>
+        <tr><td>Weight</td><td>20%</td><td>60%</td><td>20%</td><td>—</td></tr>
+        <tr><td>Score</td><td>85</td><td>90</td><td>86</td><td><strong>88%</strong></td></tr>
+        <tr><td>Status</td><td><span class="pill pill-blue">Good</span></td><td><span class="pill pill-green">Excellent</span></td><td><span class="pill pill-blue">Good</span></td><td><span class="pill pill-blue">Good</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="table-wrap">
+    <div class="table-head"><div class="table-title">All Assessment Scores</div></div>
+    <table>
+      <thead><tr><th>Subject</th><th>Type</th><th>Score</th><th>Max</th><th>Percentage</th><th>Grade</th></tr></thead>
+      <tbody>
+        <tr><td>Mathematics</td><td>Long Test</td><td>44</td><td>50</td><td>88%</td><td><span class="pill pill-blue">B+</span></td></tr>
+        <tr><td>Science</td><td>Lab Report</td><td>46</td><td>50</td><td>92%</td><td><span class="pill pill-green">A</span></td></tr>
+        <tr><td>English</td><td>Essay</td><td>37</td><td>50</td><td>74%</td><td><span class="pill pill-yellow">C+</span></td></tr>
+        <tr><td>Filipino</td><td>Unit Test</td><td>34</td><td>50</td><td>68%</td><td><span class="pill pill-red">D</span></td></tr>
+        <tr><td>Social Studies</td><td>Project</td><td>40</td><td>50</td><td>80%</td><td><span class="pill pill-blue">B</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>`;
+</script>
+</body>
+</html>

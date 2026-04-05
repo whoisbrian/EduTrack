@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>EduTrack — Messages</title>
+<link rel="stylesheet" href="style.css"/>
+<style>
+.msg-layout { display: flex; gap: 16px; height: calc(100vh - 180px); }
+.msg-list { width: 280px; display: flex; flex-direction: column; gap: 8px; overflow-y: auto; flex-shrink: 0; }
+.msg-thread { flex: 1; background: #fff; border-radius: var(--radius); border: 1px solid var(--border); display: flex; flex-direction: column; overflow: hidden; }
+.msg-thread-header { padding: 14px 18px; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 12px; }
+.msg-thread-body { flex: 1; overflow-y: auto; padding: 18px; display: flex; flex-direction: column; gap: 12px; }
+.msg-thread-input { padding: 14px 18px; border-top: 1px solid var(--border); display: flex; gap: 10px; }
+.msg-bubble { max-width: 75%; padding: 10px 14px; border-radius: 14px; font-size: 0.8rem; line-height: 1.5; }
+.msg-bubble.received { background: var(--bg); color: var(--text); border-bottom-left-radius: 4px; align-self: flex-start; }
+.msg-bubble.sent { background: var(--accent); color: #fff; border-bottom-right-radius: 4px; align-self: flex-end; }
+.msg-time { font-size: 0.62rem; color: var(--muted); margin-top: 2px; }
+.msg-contact { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; display: flex; gap: 10px; align-items: center; cursor: pointer; transition: all 0.2s; }
+.msg-contact:hover, .msg-contact.active { background: var(--bg); border-color: var(--accent); }
+.msg-contact-name { font-size: 0.82rem; font-weight: 600; color: var(--text); }
+.msg-contact-preview { font-size: 0.68rem; color: var(--muted); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; width: 180px; }
+</style>
+</head>
+<body>
+<div class="app" id="app"></div>
+<script src="nav.js"></script>
+<script>
+document.getElementById('app').innerHTML = parentSidebar('messages') + `
+<div class="main" style="gap:14px">
+  <div class="topbar">
+    <div class="topbar-title">Messages</div>
+  </div>
+  <div class="msg-layout">
+    <div class="msg-list">
+      <div style="font-size:0.68rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:1px;padding:0 4px">Conversations</div>
+      <div class="msg-contact active">
+        <div class="avatar av-orange" style="width:36px;height:36px;font-size:0.78rem">MS</div>
+        <div><div class="msg-contact-name">Ms. Santos (Science)</div><div class="msg-contact-preview">Juan is doing well in lab...</div></div>
+      </div>
+      <div class="msg-contact">
+        <div class="avatar av-teal" style="width:36px;height:36px;font-size:0.78rem">MR</div>
+        <div><div class="msg-contact-name">Mr. Reyes (Math)</div><div class="msg-contact-preview">Please ensure Juan reviews...</div></div>
+      </div>
+      <div class="msg-contact">
+        <div class="avatar av-green" style="width:36px;height:36px;font-size:0.78rem">MC</div>
+        <div><div class="msg-contact-name">Mr. Cruz (Filipino)</div><div class="msg-contact-preview">Juan needs to submit his essay...</div></div>
+      </div>
+      <div class="msg-contact">
+        <div class="avatar av-red" style="width:36px;height:36px;font-size:0.78rem">AD</div>
+        <div><div class="msg-contact-name">School Admin</div><div class="msg-contact-preview">Report cards now available...</div></div>
+      </div>
+    </div>
+
+    <div class="msg-thread">
+      <div class="msg-thread-header">
+        <div class="avatar av-orange" style="width:38px;height:38px">MS</div>
+        <div>
+          <div style="font-family:'Sora',sans-serif;font-weight:700;color:var(--primary);font-size:0.9rem">Ms. Santos</div>
+          <div style="font-size:0.68rem;color:var(--success)">● Online • Science Teacher</div>
+        </div>
+      </div>
+      <div class="msg-thread-body">
+        <div style="align-self:center;font-size:0.65rem;color:var(--muted);background:var(--bg);padding:4px 12px;border-radius:20px">April 4, 2025</div>
+        <div>
+          <div class="msg-bubble received">Good afternoon, Mr. Dela Cruz. I wanted to update you on Juan's progress in Science.</div>
+          <div class="msg-time">2:28 PM</div>
+        </div>
+        <div>
+          <div class="msg-bubble received">He is performing exceptionally well in laboratory activities — his practical skills are above grade level. His last lab report scored 46/50.</div>
+          <div class="msg-time">2:29 PM</div>
+        </div>
+        <div>
+          <div class="msg-bubble sent">Thank you, Ms. Santos! That's great to hear. Is there anything he should focus on before the exams?</div>
+          <div class="msg-time">2:35 PM</div>
+        </div>
+        <div>
+          <div class="msg-bubble received">Yes — I recommend he review Chapter 8 (Ecosystems) and Chapter 9 (Chemical Reactions). The theory portion needs more attention. His lab grades are great but written exams could be stronger.</div>
+          <div class="msg-time">2:40 PM</div>
+        </div>
+        <div style="align-self:center;font-size:0.65rem;color:var(--muted);background:var(--bg);padding:4px 12px;border-radius:20px">April 5, 2025</div>
+        <div>
+          <div class="msg-bubble received">Also, just a reminder — the quarterly exam is on April 20. Please encourage Juan to start reviewing now.</div>
+          <div class="msg-time">9:00 AM</div>
+        </div>
+        <div>
+          <div class="msg-bubble sent">We will! Thank you so much for the update, Ms. Santos.</div>
+          <div class="msg-time">9:15 AM</div>
+        </div>
+      </div>
+      <div class="msg-thread-input">
+        <input class="form-input" placeholder="Type a message..." style="flex:1"/>
+        <button class="btn-accent" style="padding:10px 18px;font-size:0.82rem" onclick="alert('Message sent!')">Send</button>
+      </div>
+    </div>
+  </div>
+</div>`;
+</script>
+</body>
+</html>

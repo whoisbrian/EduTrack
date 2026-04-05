@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>EduTrack — Login</title>
+<link rel="stylesheet" href="style.css"/>
+<style>
+body { overflow: hidden; background: linear-gradient(135deg, #1a3c5e 60%, #0f2540 100%); display: flex; align-items: center; justify-content: center; height: 100vh; }
+.login-wrap { width: 100%; max-width: 420px; padding: 20px; }
+.login-card { background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.14); border-radius: 24px; padding: 42px 38px; backdrop-filter: blur(12px); }
+.login-logo { font-family: 'Sora', sans-serif; font-size: 1.8rem; font-weight: 800; color: #fff; margin-bottom: 4px; }
+.login-logo span { color: var(--accent); }
+.login-tagline { font-size: 0.8rem; color: rgba(255,255,255,0.45); margin-bottom: 32px; }
+.role-label { font-size: 0.68rem; font-weight: 700; color: rgba(255,255,255,0.5); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px; }
+.role-row { display: flex; gap: 8px; margin-bottom: 24px; }
+.role-btn { flex: 1; padding: 9px 6px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.15); background: rgba(255,255,255,0.06); color: rgba(255,255,255,0.5); font-size: 0.72rem; font-weight: 600; text-align: center; cursor: pointer; transition: all 0.2s; }
+.role-btn:hover { background: rgba(255,255,255,0.12); color: #fff; }
+.role-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+.field { margin-bottom: 16px; }
+.field label { display: block; font-size: 0.68rem; color: rgba(255,255,255,0.5); font-weight: 600; text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 6px; }
+.field input { width: 100%; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.14); border-radius: 10px; height: 42px; padding: 0 14px; font-size: 0.88rem; color: #fff; font-family: 'DM Sans', sans-serif; outline: none; transition: border-color 0.2s; }
+.field input::placeholder { color: rgba(255,255,255,0.3); }
+.field input:focus { border-color: var(--accent); }
+.forgot { text-align: right; font-size: 0.72rem; color: var(--accent); cursor: pointer; margin-top: -8px; margin-bottom: 20px; }
+.login-btn { width: 100%; height: 46px; background: var(--accent); border: none; border-radius: 12px; color: #fff; font-family: 'Sora', sans-serif; font-size: 0.95rem; font-weight: 700; cursor: pointer; transition: opacity 0.2s; }
+.login-btn:hover { opacity: 0.88; }
+.divider { text-align: center; color: rgba(255,255,255,0.25); font-size: 0.72rem; margin: 18px 0; }
+.quick-links { display: flex; gap: 8px; }
+.quick-btn { flex: 1; padding: 9px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.12); background: transparent; color: rgba(255,255,255,0.55); font-size: 0.72rem; font-weight: 600; cursor: pointer; text-align: center; transition: all 0.2s; }
+.quick-btn:hover { background: rgba(255,255,255,0.08); color: #fff; }
+</style>
+</head>
+<body>
+<div class="login-wrap">
+  <div class="login-card">
+    <div class="login-logo">Edu<span>Track</span></div>
+    <div class="login-tagline">Smart Student Performance Monitoring System</div>
+    <div class="role-label">Sign in as</div>
+    <div class="role-row">
+      <div class="role-btn active" onclick="setRole(this)">Student</div>
+      <div class="role-btn" onclick="setRole(this)">Teacher</div>
+      <div class="role-btn" onclick="setRole(this)">Parent</div>
+      <div class="role-btn" onclick="setRole(this)">Admin</div>
+    </div>
+    <div class="field">
+      <label>Email Address</label>
+      <input type="email" placeholder="your@school.edu"/>
+    </div>
+    <div class="field">
+      <label>Password</label>
+      <input type="password" placeholder="••••••••"/>
+    </div>
+    <div class="forgot">Forgot password?</div>
+    <button class="login-btn" onclick="handleLogin()">Sign In</button>
+    <div class="divider">— or navigate directly —</div>
+    <div class="quick-links">
+      <div class="quick-btn" onclick="location.href='frame2-student-home.html'">Student</div>
+      <div class="quick-btn" onclick="location.href='frame6-teacher-home.html'">Teacher</div>
+      <div class="quick-btn" onclick="location.href='frame10-parent-home.html'">Parent</div>
+      <div class="quick-btn" onclick="location.href='frame13-analytics.html'">Admin</div>
+    </div>
+  </div>
+</div>
+<script>
+function setRole(el){ document.querySelectorAll('.role-btn').forEach(b=>b.classList.remove('active')); el.classList.add('active'); }
+function handleLogin(){
+  const role = document.querySelector('.role-btn.active').textContent;
+  const map = { Student:'frame2-student-home.html', Teacher:'frame6-teacher-home.html', Parent:'frame10-parent-home.html', Admin:'frame13-analytics.html' };
+  location.href = map[role];
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>EduTrack — Student Dashboard</title>
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+<div class="app" id="app"></div>
+<script src="nav.js"></script>
+<script>
+document.getElementById('app').innerHTML = studentSidebar('home') + `
+<div class="main">
+  <div class="topbar">
+    <div class="topbar-title">Good morning, Juan 👋</div>
+    <div class="topbar-right">
+      <div class="icon-btn">🔔<span class="badge">3</span></div>
+      <div class="icon-btn">⚙️</div>
+    </div>
+  </div>
+
+  <div class="stat-row">
+    <div class="stat-card">
+      <div class="stat-label">Current GPA</div>
+      <div class="stat-value">3.72</div>
+      <div class="stat-sub sub-green">↑ +0.14 this term</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Attendance</div>
+      <div class="stat-value">94%</div>
+      <div class="stat-sub sub-muted">2 absences this term</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Assignments</div>
+      <div class="stat-value">18/20</div>
+      <div class="stat-sub sub-warn">2 pending submission</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Class Rank</div>
+      <div class="stat-value">#3</div>
+      <div class="stat-sub sub-green">Top 10% of class</div>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">Grade Trend (Last 6 Months)</div>
+        <div class="chart-legend">
+          <div class="legend-item"><div class="legend-dot" style="background:var(--accent)"></div>Score</div>
+        </div>
+      </div>
+      <svg width="100%" height="90" viewBox="0 0 300 90">
+        <defs>
+          <linearGradient id="lg" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#2ec4b6" stop-opacity="0.3"/>
+            <stop offset="100%" stop-color="#2ec4b6" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <path d="M0,65 C50,60 80,50 120,44 S190,28 230,22 S270,16 300,10" fill="none" stroke="#2ec4b6" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M0,65 C50,60 80,50 120,44 S190,28 230,22 S270,16 300,10 V90 H0Z" fill="url(#lg)"/>
+        <circle cx="0" cy="65" r="4" fill="#2ec4b6"/>
+        <circle cx="120" cy="44" r="4" fill="#2ec4b6"/>
+        <circle cx="230" cy="22" r="4" fill="#2ec4b6"/>
+        <circle cx="300" cy="10" r="4" fill="#2ec4b6"/>
+        <text x="0" y="86" font-size="9" fill="#7a8fa6" font-family="DM Sans">Nov</text>
+        <text x="108" y="86" font-size="9" fill="#7a8fa6" font-family="DM Sans">Jan</text>
+        <text x="218" y="86" font-size="9" fill="#7a8fa6" font-family="DM Sans">Mar</text>
+        <text x="280" y="86" font-size="9" fill="#7a8fa6" font-family="DM Sans">Apr</text>
+      </svg>
+    </div>
+
+    <div class="card">
+      <div class="card-header"><div class="card-title">Subjects Performance</div></div>
+      <div class="prog-row">
+        <div class="prog-item">
+          <div class="prog-meta"><span class="prog-name">Mathematics</span><span class="prog-val" style="color:var(--accent)">88%</span></div>
+          <div class="prog-bg"><div class="prog-fill" style="width:88%;background:var(--accent)"></div></div>
+        </div>
+        <div class="prog-item">
+          <div class="prog-meta"><span class="prog-name">Science</span><span class="prog-val" style="color:var(--success)">92%</span></div>
+          <div class="prog-bg"><div class="prog-fill" style="width:92%;background:var(--success)"></div></div>
+        </div>
+        <div class="prog-item">
+          <div class="prog-meta"><span class="prog-name">English</span><span class="prog-val" style="color:var(--accent2)">75%</span></div>
+          <div class="prog-bg"><div class="prog-fill" style="width:75%;background:var(--accent2)"></div></div>
+        </div>
+        <div class="prog-item">
+          <div class="prog-meta"><span class="prog-name">Filipino</span><span class="prog-val" style="color:var(--danger)">68%</span></div>
+          <div class="prog-bg"><div class="prog-fill" style="width:68%;background:var(--danger)"></div></div>
+        </div>
+        <div class="prog-item">
+          <div class="prog-meta"><span class="prog-name">Social Studies</span><span class="prog-val" style="color:var(--accent)">81%</span></div>
+          <div class="prog-bg"><div class="prog-fill" style="width:81%;background:var(--accent)"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="table-wrap">
+    <div class="table-head">
+      <div class="table-title">Recent Activity</div>
+      <a href="frame3-student-grades.html" class="card-action">View All Grades →</a>
+    </div>
+    <table>
+      <thead><tr><th>Subject</th><th>Assessment</th><th>Score</th><th>Date</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td>Mathematics</td><td>Quarterly Exam</td><td>44/50</td><td>Apr 3, 2025</td><td><span class="pill pill-green">Excellent</span></td></tr>
+        <tr><td>Science</td><td>Lab Report</td><td>46/50</td><td>Apr 1, 2025</td><td><span class="pill pill-green">Excellent</span></td></tr>
+        <tr><td>English</td><td>Essay Writing</td><td>37/50</td><td>Mar 28, 2025</td><td><span class="pill pill-yellow">Average</span></td></tr>
+        <tr><td>Filipino</td><td>Unit Test</td><td>34/50</td><td>Mar 25, 2025</td><td><span class="pill pill-red">Below Average</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>`;
+</script>
+</body>
+</html>

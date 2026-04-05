@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>EduTrack — Track Attendance</title>
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+<div class="app" id="app"></div>
+<script src="nav.js"></script>
+<script>
+document.getElementById('app').innerHTML = teacherSidebar('attendance') + `
+<div class="main">
+  <div class="topbar">
+    <div class="topbar-title">Mark Attendance</div>
+    <div class="topbar-right">
+      <div style="font-size:0.8rem;color:var(--muted);font-weight:600">📅 April 5, 2025</div>
+      <button class="btn-accent" style="padding:8px 16px;font-size:0.78rem" onclick="saveAttendance()">Save Attendance</button>
+    </div>
+  </div>
+
+  <div class="stat-row">
+    <div class="stat-card"><div class="stat-label">Present Today</div><div class="stat-value">38</div><div class="stat-sub sub-green">Out of 42</div></div>
+    <div class="stat-card"><div class="stat-label">Absent</div><div class="stat-value">2</div><div class="stat-sub sub-bad">Notified parents</div></div>
+    <div class="stat-card"><div class="stat-label">Late</div><div class="stat-value">2</div><div class="stat-sub sub-warn">Tardy</div></div>
+  </div>
+
+  <div class="two-col">
+    <div class="form-grid" style="background:#fff;border-radius:var(--radius);padding:18px;border:1px solid var(--border);box-shadow:var(--shadow)">
+      <div style="font-family:'Sora',sans-serif;font-size:0.88rem;font-weight:700;color:var(--primary);margin-bottom:4px">Attendance Settings</div>
+      <div class="form-field"><label class="form-label">Section</label><select class="form-select"><option>Grade 11 — STEM</option><option>Grade 11 — ABM</option><option>Grade 11 — GAS</option><option>Grade 11 — TVL</option></select></div>
+      <div class="form-field"><label class="form-label">Subject</label><select class="form-select"><option>Science</option></select></div>
+      <div class="form-field"><label class="form-label">Date</label><input class="form-input" type="date" value="2025-04-05"/></div>
+      <div class="form-field"><label class="form-label">Period</label><select class="form-select"><option>Morning (7:30–9:00 AM)</option><option>Afternoon</option></select></div>
+    </div>
+    <div class="card">
+      <div class="card-header"><div class="card-title">This Month's Overview</div></div>
+      <div class="prog-row">
+        <div class="prog-item"><div class="prog-meta"><span class="prog-name">Present Rate</span><span class="prog-val" style="color:var(--success)">91%</span></div><div class="prog-bg"><div class="prog-fill" style="width:91%;background:var(--success)"></div></div></div>
+        <div class="prog-item"><div class="prog-meta"><span class="prog-name">Late Rate</span><span class="prog-val" style="color:var(--accent2)">5%</span></div><div class="prog-bg"><div class="prog-fill" style="width:5%;background:var(--accent2)"></div></div></div>
+        <div class="prog-item"><div class="prog-meta"><span class="prog-name">Absent Rate</span><span class="prog-val" style="color:var(--danger)">4%</span></div><div class="prog-bg"><div class="prog-fill" style="width:4%;background:var(--danger)"></div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="table-wrap">
+    <div class="table-head"><div class="table-title">Grade 11-STEM | Science | April 5, 2025</div></div>
+    <table>
+      <thead><tr><th>#</th><th>Student Name</th><th>Time In</th><th>Status</th><th>Remarks</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Ana Reyes</td><td>7:45 AM</td><td><select style="padding:3px 8px;border-radius:6px;border:1px solid var(--border);font-size:0.75rem;color:var(--success)"><option>Present</option><option>Late</option><option>Absent</option></select></td><td><input type="text" placeholder="—" style="border:1px solid var(--border);border-radius:6px;padding:3px 8px;font-size:0.75rem;width:100px"/></td></tr>
+        <tr><td>2</td><td>Juan Dela Cruz</td><td>7:52 AM</td><td><select style="padding:3px 8px;border-radius:6px;border:1px solid var(--border);font-size:0.75rem;color:var(--success)"><option>Present</option><option>Late</option><option>Absent</option></select></td><td><input type="text" placeholder="—" style="border:1px solid var(--border);border-radius:6px;padding:3px 8px;font-size:0.75rem;width:100px"/></td></tr>
+        <tr><td>3</td><td>Maria Lopez</td><td>8:10 AM</td><td><select style="padding:3px 8px;border-radius:6px;border:1px solid var(--border);font-size:0.75rem;color:var(--accent2)"><option>Late</option><option>Present</option><option>Absent</option></select></td><td><input type="text" placeholder="Traffic" style="border:1px solid var(--border);border-radius:6px;padding:3px 8px;font-size:0.75rem;width:100px"/></td></tr>
+        <tr><td>4</td><td>Pedro Cruz</td><td>—</td><td><select style="padding:3px 8px;border-radius:6px;border:1px solid var(--border);font-size:0.75rem;color:var(--danger)"><option>Absent</option><option>Present</option><option>Late</option></select></td><td><input type="text" placeholder="Sick" style="border:1px solid var(--border);border-radius:6px;padding:3px 8px;font-size:0.75rem;width:100px"/></td></tr>
+        <tr><td>5</td><td>Carlo Bautista</td><td>7:48 AM</td><td><select style="padding:3px 8px;border-radius:6px;border:1px solid var(--border);font-size:0.75rem;color:var(--success)"><option>Present</option><option>Late</option><option>Absent</option></select></td><td><input type="text" placeholder="—" style="border:1px solid var(--border);border-radius:6px;padding:3px 8px;font-size:0.75rem;width:100px"/></td></tr>
+        <tr><td>6</td><td>Rica Santos</td><td>8:05 AM</td><td><select style="padding:3px 8px;border-radius:6px;border:1px solid var(--border);font-size:0.75rem;color:var(--accent2)"><option>Late</option><option>Present</option><option>Absent</option></select></td><td><input type="text" placeholder="—" style="border:1px solid var(--border);border-radius:6px;padding:3px 8px;font-size:0.75rem;width:100px"/></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <button class="btn-primary" onclick="saveAttendance()">Save & Notify Parents</button>
+</div>`;
+function saveAttendance(){ alert('Attendance saved! Parents of absent/late students have been automatically notified.'); }
+</script>
+</body>
+</html>

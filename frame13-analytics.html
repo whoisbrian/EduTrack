@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>EduTrack — Analytics Overview</title>
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+<div class="app" id="app"></div>
+<script src="nav.js"></script>
+<script>
+document.getElementById('app').innerHTML = adminSidebar('overview') + `
+<div class="main">
+  <div class="topbar">
+    <div class="topbar-title">School Analytics Overview</div>
+    <div class="topbar-right">
+      <select class="form-select" style="width:auto;padding:6px 14px;font-size:0.8rem"><option>3rd Quarter 2025</option><option>2nd Quarter 2025</option></select>
+      <div class="icon-btn">🔔<span class="badge">4</span></div>
+    </div>
+  </div>
+
+  <div class="stat-row">
+    <div class="stat-card"><div class="stat-label">Total Students</div><div class="stat-value">1,248</div><div class="stat-sub sub-muted">All enrolled</div></div>
+    <div class="stat-card"><div class="stat-label">School Average</div><div class="stat-value">82.6%</div><div class="stat-sub sub-green">↑ +3.2% vs Q2</div></div>
+    <div class="stat-card"><div class="stat-label">Attendance Rate</div><div class="stat-value">94%</div><div class="stat-sub sub-green">↑ +3% vs last month</div></div>
+    <div class="stat-card"><div class="stat-label">At-Risk Students</div><div class="stat-value">43</div><div class="stat-sub sub-bad">Flagged by AI</div></div>
+    <div class="stat-card"><div class="stat-label">Passing Rate</div><div class="stat-value">91%</div><div class="stat-sub sub-green">All subjects</div></div>
+  </div>
+
+  <div class="two-col">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">Grade Distribution by Section</div>
+        <div class="chart-legend">
+          <div class="legend-item"><div class="legend-dot" style="background:var(--accent)"></div>Q3</div>
+          <div class="legend-item"><div class="legend-dot" style="background:var(--accent2)"></div>Q2</div>
+        </div>
+      </div>
+      <div class="bar-chart">
+        <div class="bar-group"><div class="bars"><div class="bar bar-teal" style="height:68px"></div><div class="bar bar-yellow" style="height:55px"></div></div><div class="bar-lbl">11-STEM</div></div>
+        <div class="bar-group"><div class="bars"><div class="bar bar-teal" style="height:58px"></div><div class="bar bar-yellow" style="height:62px"></div></div><div class="bar-lbl">11-ABM</div></div>
+        <div class="bar-group"><div class="bars"><div class="bar bar-teal" style="height:48px"></div><div class="bar bar-yellow" style="height:44px"></div></div><div class="bar-lbl">11-GAS</div></div>
+        <div class="bar-group"><div class="bars"><div class="bar bar-teal" style="height:40px"></div><div class="bar bar-yellow" style="height:46px"></div></div><div class="bar-lbl">11-TVL</div></div>
+        <div class="bar-group"><div class="bars"><div class="bar bar-teal" style="height:72px"></div><div class="bar bar-yellow" style="height:65px"></div></div><div class="bar-lbl">12-STEM</div></div>
+        <div class="bar-group"><div class="bars"><div class="bar bar-teal" style="height:55px"></div><div class="bar bar-yellow" style="height:52px"></div></div><div class="bar-lbl">12-ABM</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header"><div class="card-title">School Attendance Distribution</div></div>
+      <div class="donut-wrap">
+        <svg width="110" height="110" viewBox="0 0 110 110">
+          <circle cx="55" cy="55" r="42" fill="none" stroke="#dde4ee" stroke-width="16"/>
+          <circle cx="55" cy="55" r="42" fill="none" stroke="#2ec4b6" stroke-width="16" stroke-dasharray="165 99" stroke-dashoffset="0" transform="rotate(-90 55 55)"/>
+          <circle cx="55" cy="55" r="42" fill="none" stroke="#f7b731" stroke-width="16" stroke-dasharray="36 228" stroke-dashoffset="-165" transform="rotate(-90 55 55)"/>
+          <circle cx="55" cy="55" r="42" fill="none" stroke="#e05c5c" stroke-width="16" stroke-dasharray="18 246" stroke-dashoffset="-201" transform="rotate(-90 55 55)"/>
+          <circle cx="55" cy="55" r="42" fill="none" stroke="#dde4ee" stroke-width="16" stroke-dasharray="45 219" stroke-dashoffset="-219" transform="rotate(-90 55 55)"/>
+          <text x="55" y="51" text-anchor="middle" font-size="14" font-weight="800" fill="#1a3c5e" font-family="Sora,sans-serif">94%</text>
+          <text x="55" y="64" text-anchor="middle" font-size="9" fill="#7a8fa6" font-family="DM Sans">Attend Rate</text>
+        </svg>
+        <div class="donut-legend">
+          <div class="dl-item"><div class="dl-dot" style="background:var(--accent)"></div>Present (63%)</div>
+          <div class="dl-item"><div class="dl-dot" style="background:var(--accent2)"></div>Late (17%)</div>
+          <div class="dl-item"><div class="dl-dot" style="background:var(--danger)"></div>Absent (7%)</div>
+          <div class="dl-item"><div class="dl-dot" style="background:var(--border)"></div>Excused (13%)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="card">
+      <div class="card-header"><div class="card-title">Subject Performance (School-wide)</div></div>
+      <div class="prog-row">
+        <div class="prog-item"><div class="prog-meta"><span class="prog-name">Science</span><span class="prog-val" style="color:var(--success)">86.2%</span></div><div class="prog-bg"><div class="prog-fill" style="width:86%;background:var(--success)"></div></div></div>
+        <div class="prog-item"><div class="prog-meta"><span class="prog-name">Mathematics</span><span class="prog-val" style="color:var(--accent)">84.5%</span></div><div class="prog-bg"><div class="prog-fill" style="width:84%;background:var(--accent)"></div></div></div>
+        <div class="prog-item"><div class="prog-meta"><span class="prog-name">Social Studies</span><span class="prog-val" style="color:var(--accent)">82.1%</span></div><div class="prog-bg"><div class="prog-fill" style="width:82%;background:var(--accent)"></div></div></div>
+        <div class="prog-item"><div class="prog-meta"><span class="prog-name">English</span><span class="prog-val" style="color:var(--accent2)">78.4%</span></div><div class="prog-bg"><div class="prog-fill" style="width:78%;background:var(--accent2)"></div></div></div>
+        <div class="prog-item"><div class="prog-meta"><span class="prog-name">Filipino ⚠️</span><span class="prog-val" style="color:var(--danger)">71.3%</span></div><div class="prog-bg"><div class="prog-fill" style="width:71%;background:var(--danger)"></div></div></div>
+      </div>
+    </div>
+
+    <div class="table-wrap" style="box-shadow:none">
+      <div class="table-head"><div class="table-title">Top Performing Sections</div><a href="frame14-performance.html" class="card-action">Full Report →</a></div>
+      <table>
+        <thead><tr><th>Section</th><th>Average</th><th>Attendance</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>12-STEM</td><td>91.2%</td><td>97%</td><td><span class="pill pill-green">Excellent</span></td></tr>
+          <tr><td>11-STEM</td><td>89.4%</td><td>96%</td><td><span class="pill pill-green">Excellent</span></td></tr>
+          <tr><td>11-ABM</td><td>84.1%</td><td>93%</td><td><span class="pill pill-blue">Good</span></td></tr>
+          <tr><td>11-GAS</td><td>79.6%</td><td>89%</td><td><span class="pill pill-yellow">Average</span></td></tr>
+          <tr><td>11-TVL</td><td>74.2%</td><td>86%</td><td><span class="pill pill-red">At Risk</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>`;
+</script>
+</body>
+</html>

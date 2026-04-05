@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>EduTrack — AI Insights</title>
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+<div class="app" id="app"></div>
+<script src="nav.js"></script>
+<script>
+document.getElementById('app').innerHTML = studentSidebar('insights') + `
+<div class="main">
+  <div class="topbar">
+    <div class="topbar-title">🤖 AI-Powered Learning Insights</div>
+    <div class="topbar-right">
+      <div class="icon-btn">🔔<span class="badge">3</span></div>
+    </div>
+  </div>
+
+  <div class="card" style="background:linear-gradient(135deg,#1a3c5e,#0f2540);color:#fff;border:none">
+    <div style="font-family:'Sora',sans-serif;font-size:0.72rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:1px;margin-bottom:8px">AI Study Recommendation</div>
+    <div style="font-family:'Sora',sans-serif;font-size:1rem;font-weight:800;margin-bottom:6px">Hello Juan! Here's your personalized study plan for this week.</div>
+    <div style="font-size:0.78rem;color:rgba(255,255,255,0.55);line-height:1.6">Based on your current performance, I recommend focusing on Filipino and English. Your Math and Science scores are strong — maintain them with 30 min/day review sessions.</div>
+  </div>
+
+  <div class="insight-grid">
+    <div class="insight-card">
+      <div class="insight-icon ii-red">⚠️</div>
+      <div>
+        <div class="insight-title">Filipino Needs Urgent Attention</div>
+        <div class="insight-desc">Your Filipino grade (68%) is below the passing mark of 75%. AI recommends: 60 min daily reading, grammar exercises, and vocabulary drills. You have 3 weeks before quarterly exams.</div>
+      </div>
+    </div>
+    <div class="insight-card">
+      <div class="insight-icon ii-yellow">📚</div>
+      <div>
+        <div class="insight-title">English Writing Skills</div>
+        <div class="insight-desc">Your essay scores average 74%. Focus on paragraph structure and thesis development. Try writing 1 short essay per week for practice. Recommended resource: online writing labs.</div>
+      </div>
+    </div>
+    <div class="insight-card">
+      <div class="insight-icon ii-teal">🏆</div>
+      <div>
+        <div class="insight-title">Math Strength — Keep It Up!</div>
+        <div class="insight-desc">Consistent 88%+ in Math. You qualify for advanced problem sets. Consider joining the Math Olympiad — your analytical skills are above grade level.</div>
+      </div>
+    </div>
+    <div class="insight-card">
+      <div class="insight-icon ii-teal">🔬</div>
+      <div>
+        <div class="insight-title">Science Excellence</div>
+        <div class="insight-desc">92% in Science is exceptional! Maintain current study habits. Your lab performance is particularly strong. Look into science fair opportunities this semester.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="card">
+      <div class="card-header"><div class="card-title">Recommended Study Plan</div></div>
+      <div class="prog-row">
+        <div class="prog-item">
+          <div class="prog-meta"><span class="prog-name">Filipino (Priority)</span><span class="prog-val" style="color:var(--danger)">60 min/day</span></div>
+          <div class="prog-bg"><div class="prog-fill" style="width:90%;background:var(--danger)"></div></div>
+        </div>
+        <div class="prog-item">
+          <div class="prog-meta"><span class="prog-name">English</span><span class="prog-val" style="color:var(--accent2)">45 min/day</span></div>
+          <div class="prog-bg"><div class="prog-fill" style="width:65%;background:var(--accent2)"></div></div>
+        </div>
+        <div class="prog-item">
+          <div class="prog-meta"><span class="prog-name">Math (Review)</span><span class="prog-val" style="color:var(--accent)">30 min/day</span></div>
+          <div class="prog-bg"><div class="prog-fill" style="width:45%;background:var(--accent)"></div></div>
+        </div>
+        <div class="prog-item">
+          <div class="prog-meta"><span class="prog-name">Science (Maintain)</span><span class="prog-val" style="color:var(--success)">30 min/day</span></div>
+          <div class="prog-bg"><div class="prog-fill" style="width:45%;background:var(--success)"></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header"><div class="card-title">Predicted Grades (End of Quarter)</div></div>
+      <div class="prog-row">
+        <div class="prog-item">
+          <div class="prog-meta"><span class="prog-name">Mathematics</span><span class="prog-val" style="color:var(--success)">90% ↑</span></div>
+          <div class="prog-bg"><div class="prog-fill" style="width:90%;background:var(--success)"></div></div>
+        </div>
+        <div class="prog-item">
+          <div class="prog-meta"><span class="prog-name">Science</span><span class="prog-val" style="color:var(--success)">93% ↑</span></div>
+          <div class="prog-bg"><div class="prog-fill" style="width:93%;background:var(--success)"></div></div>
+        </div>
+        <div class="prog-item">
+          <div class="prog-meta"><span class="prog-name">English</span><span class="prog-val" style="color:var(--accent2)">77% ↑</span></div>
+          <div class="prog-bg"><div class="prog-fill" style="width:77%;background:var(--accent2)"></div></div>
+        </div>
+        <div class="prog-item">
+          <div class="prog-meta"><span class="prog-name">Filipino</span><span class="prog-val" style="color:var(--danger)">72% ↑</span></div>
+          <div class="prog-bg"><div class="prog-fill" style="width:72%;background:var(--danger)"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>`;
+</script>
+</body>
+</html>

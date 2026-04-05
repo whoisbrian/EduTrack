@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>EduTrack — Parent Overview</title>
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+<div class="app" id="app"></div>
+<script src="nav.js"></script>
+<script>
+document.getElementById('app').innerHTML = parentSidebar('home') + `
+<div class="main">
+  <div class="topbar">
+    <div class="topbar-title">Child Overview</div>
+    <div class="topbar-right">
+      <div class="icon-btn">🔔<span class="badge">2</span></div>
+    </div>
+  </div>
+
+  <div class="report-hero">
+    <div class="rh-name">Juan Dela Cruz</div>
+    <div class="rh-sub">Grade 11 — STEM | S.Y. 2024–2025 | 3rd Quarter</div>
+    <div class="rh-grid">
+      <div class="rh-item"><div class="rh-val">3.72</div><div class="rh-key">Current GPA</div></div>
+      <div class="rh-item"><div class="rh-val">94%</div><div class="rh-key">Attendance Rate</div></div>
+      <div class="rh-item"><div class="rh-val">18/20</div><div class="rh-key">Assignments Done</div></div>
+      <div class="rh-item"><div class="rh-val">#3</div><div class="rh-key">Class Rank</div></div>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">Subject Grades</div>
+        <a href="frame11-parent-progress.html" class="card-action">Full Report →</a>
+      </div>
+      <div class="prog-row">
+        <div class="prog-item"><div class="prog-meta"><span class="prog-name">Mathematics</span><span class="prog-val" style="color:var(--accent)">88%</span></div><div class="prog-bg"><div class="prog-fill" style="width:88%;background:var(--accent)"></div></div></div>
+        <div class="prog-item"><div class="prog-meta"><span class="prog-name">Science</span><span class="prog-val" style="color:var(--success)">92%</span></div><div class="prog-bg"><div class="prog-fill" style="width:92%;background:var(--success)"></div></div></div>
+        <div class="prog-item"><div class="prog-meta"><span class="prog-name">English</span><span class="prog-val" style="color:var(--accent2)">75%</span></div><div class="prog-bg"><div class="prog-fill" style="width:75%;background:var(--accent2)"></div></div></div>
+        <div class="prog-item"><div class="prog-meta"><span class="prog-name">Filipino ⚠️</span><span class="prog-val" style="color:var(--danger)">68%</span></div><div class="prog-bg"><div class="prog-fill" style="width:68%;background:var(--danger)"></div></div></div>
+        <div class="prog-item"><div class="prog-meta"><span class="prog-name">Social Studies</span><span class="prog-val" style="color:var(--accent)">81%</span></div><div class="prog-bg"><div class="prog-fill" style="width:81%;background:var(--accent)"></div></div></div>
+      </div>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <div class="card">
+        <div class="card-header"><div class="card-title">Recent Alerts</div><a href="frame12-parent-alerts.html" class="card-action">View All →</a></div>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <div style="display:flex;gap:10px;align-items:center;padding:10px;background:#fdeaea;border-radius:10px">
+            <span style="font-size:1rem">⚠️</span>
+            <div><div style="font-size:0.78rem;font-weight:600;color:var(--danger)">Filipino Below Passing</div><div style="font-size:0.68rem;color:var(--muted)">68% — Intervention needed</div></div>
+          </div>
+          <div style="display:flex;gap:10px;align-items:center;padding:10px;background:#fef9e6;border-radius:10px">
+            <span style="font-size:1rem">📅</span>
+            <div><div style="font-size:0.78rem;font-weight:600;color:#c8870a">Absence Recorded</div><div style="font-size:0.68rem;color:var(--muted)">April 5 — Excuse letter needed</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header"><div class="card-title">Upcoming Events</div></div>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <div style="display:flex;gap:12px;align-items:center">
+            <div style="background:var(--accent);color:#fff;border-radius:8px;padding:6px 10px;font-size:0.72rem;font-weight:700;text-align:center;min-width:44px">APR<br/>10</div>
+            <div><div style="font-size:0.8rem;font-weight:600;color:var(--text)">Parent-Teacher Meeting</div><div style="font-size:0.68rem;color:var(--muted)">2:00 PM — Main Hall</div></div>
+          </div>
+          <div style="display:flex;gap:12px;align-items:center">
+            <div style="background:var(--primary);color:#fff;border-radius:8px;padding:6px 10px;font-size:0.72rem;font-weight:700;text-align:center;min-width:44px">APR<br/>20</div>
+            <div><div style="font-size:0.8rem;font-weight:600;color:var(--text)">Quarterly Examinations</div><div style="font-size:0.68rem;color:var(--muted)">All subjects</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="table-wrap">
+    <div class="table-head"><div class="table-title">Recent Academic Activity</div></div>
+    <table>
+      <thead><tr><th>Subject</th><th>Assessment</th><th>Score</th><th>Grade</th><th>Date</th></tr></thead>
+      <tbody>
+        <tr><td>Mathematics</td><td>Quarterly Exam</td><td>44/50</td><td><span class="pill pill-blue">88%</span></td><td>Apr 3</td></tr>
+        <tr><td>Science</td><td>Lab Report</td><td>46/50</td><td><span class="pill pill-green">92%</span></td><td>Apr 1</td></tr>
+        <tr><td>English</td><td>Essay Writing</td><td>37/50</td><td><span class="pill pill-yellow">74%</span></td><td>Mar 28</td></tr>
+        <tr><td>Filipino</td><td>Unit Test</td><td>34/50</td><td><span class="pill pill-red">68%</span></td><td>Mar 25</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>`;
+</script>
+</body>
+</html>

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>EduTrack — Student Feedback</title>
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+<div class="app" id="app"></div>
+<script src="nav.js"></script>
+<script>
+document.getElementById('app').innerHTML = teacherSidebar('feedback') + `
+<div class="main">
+  <div class="topbar">
+    <div class="topbar-title">Student Feedback</div>
+  </div>
+
+  <div class="two-col">
+    <div class="card">
+      <div class="card-header"><div class="card-title">Send New Feedback</div></div>
+      <div class="form-grid">
+        <div class="form-field">
+          <label class="form-label">Select Student</label>
+          <select class="form-select">
+            <option>Juan Dela Cruz — 11-STEM</option>
+            <option>Rico Salazar — 11-TVL</option>
+            <option>Maria Lopez — 11-GAS</option>
+            <option>Pedro Cruz — 11-STEM</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label class="form-label">Subject</label>
+          <select class="form-select"><option>Science</option></select>
+        </div>
+        <div class="form-field">
+          <label class="form-label">Feedback Type</label>
+          <select class="form-select">
+            <option>Academic Performance</option>
+            <option>Behavior & Attitude</option>
+            <option>Attendance Concern</option>
+            <option>Positive Reinforcement</option>
+            <option>Urgent Intervention</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label class="form-label">Notify</label>
+          <select class="form-select">
+            <option>Student & Parent</option>
+            <option>Student Only</option>
+            <option>Parent Only</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label class="form-label">Feedback Message</label>
+          <textarea class="form-textarea" placeholder="Write your feedback here...">Juan is showing consistent improvement in laboratory activities. His practical skills are strong, but I recommend he focus more on theoretical concepts and formula memorization before the quarterly exam. Keep up the good work!</textarea>
+        </div>
+        <div class="form-field">
+          <label class="form-label">Recommended Action</label>
+          <select class="form-select">
+            <option>Additional Review Sessions</option>
+            <option>Tutoring Referral</option>
+            <option>Parent Meeting</option>
+            <option>No Action Needed</option>
+          </select>
+        </div>
+        <button class="btn-accent" onclick="sendFeedback()">Send Feedback</button>
+      </div>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:16px">
+      <div class="card">
+        <div class="card-header"><div class="card-title">Student Snapshot</div></div>
+        <div style="display:flex;align-items:center;gap:14px;margin-bottom:14px">
+          <div class="avatar av-teal" style="width:48px;height:48px;font-size:1rem">JD</div>
+          <div>
+            <div style="font-family:'Sora',sans-serif;font-weight:700;color:var(--primary)">Juan Dela Cruz</div>
+            <div style="font-size:0.72rem;color:var(--muted)">Grade 11 — STEM | Science</div>
+          </div>
+        </div>
+        <div class="prog-row">
+          <div class="prog-item"><div class="prog-meta"><span class="prog-name">Current Grade</span><span class="prog-val" style="color:var(--accent)">88%</span></div><div class="prog-bg"><div class="prog-fill" style="width:88%;background:var(--accent)"></div></div></div>
+          <div class="prog-item"><div class="prog-meta"><span class="prog-name">Attendance</span><span class="prog-val" style="color:var(--success)">94%</span></div><div class="prog-bg"><div class="prog-fill" style="width:94%;background:var(--success)"></div></div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header"><div class="card-title">Previous Feedback</div></div>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <div style="padding:12px;background:var(--bg);border-radius:10px;border-left:3px solid var(--success)">
+            <div style="font-size:0.72rem;font-weight:700;color:var(--success)">Mar 15 — Positive Reinforcement</div>
+            <div style="font-size:0.78rem;color:var(--text);margin-top:4px;line-height:1.5">Excellent performance on the midterm lab activity. Juan demonstrated strong analytical skills.</div>
+          </div>
+          <div style="padding:12px;background:var(--bg);border-radius:10px;border-left:3px solid var(--accent2)">
+            <div style="font-size:0.72rem;font-weight:700;color:var(--accent2)">Feb 20 — Academic Performance</div>
+            <div style="font-size:0.78rem;color:var(--text);margin-top:4px;line-height:1.5">Needs to improve written exam scores. Lab grades are excellent but theory lags behind.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="table-wrap">
+    <div class="table-head"><div class="table-title">All Feedback Sent This Quarter</div></div>
+    <table>
+      <thead><tr><th>Student</th><th>Type</th><th>Date</th><th>Notified</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td>Juan Dela Cruz</td><td>Academic Performance</td><td>Mar 15</td><td>Student & Parent</td><td><span class="pill pill-green">Read</span></td></tr>
+        <tr><td>Rico Salazar</td><td>Urgent Intervention</td><td>Mar 10</td><td>Student & Parent</td><td><span class="pill pill-green">Read</span></td></tr>
+        <tr><td>Maria Lopez</td><td>Attendance Concern</td><td>Mar 5</td><td>Parent Only</td><td><span class="pill pill-yellow">Pending</span></td></tr>
+        <tr><td>Pedro Cruz</td><td>Academic Performance</td><td>Feb 28</td><td>Student & Parent</td><td><span class="pill pill-green">Read</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>`;
+function sendFeedback(){ alert('Feedback sent successfully! The student and parent have been notified.'); }
+</script>
+</body>
+</html>

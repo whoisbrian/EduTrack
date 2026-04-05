@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>EduTrack — My Classes</title>
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+<div class="app" id="app"></div>
+<script src="nav.js"></script>
+<script>
+document.getElementById('app').innerHTML = teacherSidebar('classes') + `
+<div class="main">
+  <div class="topbar">
+    <div class="topbar-title">My Classes</div>
+    <div class="topbar-right">
+      <select class="form-select" style="width:auto;padding:6px 14px;font-size:0.8rem">
+        <option>3rd Quarter</option><option>2nd Quarter</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="stat-row">
+    <div class="stat-card"><div class="stat-label">Total Students</div><div class="stat-value">142</div><div class="stat-sub sub-muted">4 sections</div></div>
+    <div class="stat-card"><div class="stat-label">Highest Average</div><div class="stat-value">11-STEM</div><div class="stat-sub sub-green">89.4%</div></div>
+    <div class="stat-card"><div class="stat-label">Lowest Average</div><div class="stat-value">11-TVL</div><div class="stat-sub sub-bad">74.2%</div></div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+    <div class="card" style="cursor:pointer" onclick="location.href='frame8-teacher-grades.html'">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px">
+        <div><div style="font-family:'Sora',sans-serif;font-size:1rem;font-weight:800;color:var(--primary)">Grade 11 — STEM</div><div style="font-size:0.72rem;color:var(--muted);margin-top:2px">Science | Room 201</div></div>
+        <span class="pill pill-green">Active</span>
+      </div>
+      <div class="prog-row">
+        <div class="prog-item"><div class="prog-meta"><span class="prog-name">Class Average</span><span class="prog-val" style="color:var(--success)">89.4%</span></div><div class="prog-bg"><div class="prog-fill" style="width:89%;background:var(--success)"></div></div></div>
+        <div class="prog-item"><div class="prog-meta"><span class="prog-name">Attendance Rate</span><span class="prog-val" style="color:var(--accent)">96%</span></div><div class="prog-bg"><div class="prog-fill" style="width:96%;background:var(--accent)"></div></div></div>
+      </div>
+      <div style="display:flex;justify-content:space-between;margin-top:14px;font-size:0.72rem;color:var(--muted)"><span>42 Students</span><span>At-Risk: 1</span></div>
+    </div>
+
+    <div class="card" style="cursor:pointer">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px">
+        <div><div style="font-family:'Sora',sans-serif;font-size:1rem;font-weight:800;color:var(--primary)">Grade 11 — ABM</div><div style="font-size:0.72rem;color:var(--muted);margin-top:2px">Science | Room 105</div></div>
+        <span class="pill pill-green">Active</span>
+      </div>
+      <div class="prog-row">
+        <div class="prog-item"><div class="prog-meta"><span class="prog-name">Class Average</span><span class="prog-val" style="color:var(--accent)">84.1%</span></div><div class="prog-bg"><div class="prog-fill" style="width:84%;background:var(--accent)"></div></div></div>
+        <div class="prog-item"><div class="prog-meta"><span class="prog-name">Attendance Rate</span><span class="prog-val" style="color:var(--accent)">93%</span></div><div class="prog-bg"><div class="prog-fill" style="width:93%;background:var(--accent)"></div></div></div>
+      </div>
+      <div style="display:flex;justify-content:space-between;margin-top:14px;font-size:0.72rem;color:var(--muted)"><span>38 Students</span><span>At-Risk: 2</span></div>
+    </div>
+
+    <div class="card" style="cursor:pointer">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px">
+        <div><div style="font-family:'Sora',sans-serif;font-size:1rem;font-weight:800;color:var(--primary)">Grade 11 — GAS</div><div style="font-size:0.72rem;color:var(--muted);margin-top:2px">Science | Room 310</div></div>
+        <span class="pill pill-yellow">Needs Attention</span>
+      </div>
+      <div class="prog-row">
+        <div class="prog-item"><div class="prog-meta"><span class="prog-name">Class Average</span><span class="prog-val" style="color:var(--accent2)">79.6%</span></div><div class="prog-bg"><div class="prog-fill" style="width:79%;background:var(--accent2)"></div></div></div>
+        <div class="prog-item"><div class="prog-meta"><span class="prog-name">Attendance Rate</span><span class="prog-val" style="color:var(--accent2)">89%</span></div><div class="prog-bg"><div class="prog-fill" style="width:89%;background:var(--accent2)"></div></div></div>
+      </div>
+      <div style="display:flex;justify-content:space-between;margin-top:14px;font-size:0.72rem;color:var(--muted)"><span>35 Students</span><span>At-Risk: 3</span></div>
+    </div>
+
+    <div class="card" style="cursor:pointer">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px">
+        <div><div style="font-family:'Sora',sans-serif;font-size:1rem;font-weight:800;color:var(--primary)">Grade 11 — TVL</div><div style="font-size:0.72rem;color:var(--muted);margin-top:2px">Science | Room 402</div></div>
+        <span class="pill pill-red">Critical</span>
+      </div>
+      <div class="prog-row">
+        <div class="prog-item"><div class="prog-meta"><span class="prog-name">Class Average</span><span class="prog-val" style="color:var(--danger)">74.2%</span></div><div class="prog-bg"><div class="prog-fill" style="width:74%;background:var(--danger)"></div></div></div>
+        <div class="prog-item"><div class="prog-meta"><span class="prog-name">Attendance Rate</span><span class="prog-val" style="color:var(--accent2)">86%</span></div><div class="prog-bg"><div class="prog-fill" style="width:86%;background:var(--accent2)"></div></div></div>
+      </div>
+      <div style="display:flex;justify-content:space-between;margin-top:14px;font-size:0.72rem;color:var(--muted)"><span>27 Students</span><span>At-Risk: 4</span></div>
+    </div>
+  </div>
+</div>`;
+</script>
+</body>
+</html>
